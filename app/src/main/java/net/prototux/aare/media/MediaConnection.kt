@@ -177,6 +177,7 @@ internal class MediaConnection(
             Log.w(TAG, "connect ${app.packageName} failed: $e")
             MediaController.releaseFuture(future)
             refused = e is SecurityException
+            DiagLog.add("media: ${app.packageName} connection failed (${e.javaClass.simpleName})")
             fail(context.getString(if (e is SecurityException) R.string.media_error_refused else R.string.media_error_connect, app.label))
             return
         }
@@ -309,6 +310,7 @@ internal class MediaConnection(
     }
 
     private fun fail(message: String) {
+        DiagLog.add("media: ${app.packageName}: $message")
         _status.value = Status.Failed(MediaError(message))
     }
 

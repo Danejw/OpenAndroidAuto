@@ -45,13 +45,13 @@ class SetupChecklistTest {
     }
 
     @Test
-    fun theShizukuShortcutComesFirstWhileItCanGrantARow() {
+    fun ordinarySetupDoesNotOfferAPrivilegedPermissionShortcut() {
         val sdk = Build.VERSION_CODES.TIRAMISU
-        assertEquals(listOf(Row(Item.SHIZUKU_GRANT, false), Row(Item.PERMISSIONS, false), Row(Item.NOTIFICATION_ACCESS, true), Row(Item.AUDIO, true)),
+        assertEquals(listOf(Row(Item.PERMISSIONS, false), Row(Item.NOTIFICATION_ACCESS, true), Row(Item.AUDIO, true)),
             rows(sdk, Capability.NOTIFICATION_LISTENER, shizuku = true))
-        assertEquals(listOf(Row(Item.SHIZUKU_GRANT, false), Row(Item.PERMISSIONS, true), Row(Item.NOTIFICATION_ACCESS, false), Row(Item.AUDIO, true)),
+        assertEquals(listOf(Row(Item.PERMISSIONS, true), Row(Item.NOTIFICATION_ACCESS, false), Row(Item.AUDIO, true)),
             rows(sdk, Capability.RUNTIME_PERMISSIONS, shizuku = true))
-        // Shizuku that doesn't allow AARE yet: no shortcut.
+        // A helper that is installed but not authorized doesn't change the normal setup.
         val waiting = PrivilegedState.read(sdk, running = { true }, allows = { false }, rootAllowed = false, rootFound = false)
         assertEquals(listOf(Item.PERMISSIONS, Item.NOTIFICATION_ACCESS, Item.AUDIO), SetupChecklist.rows(waiting) { false }.map { it.item })
     }

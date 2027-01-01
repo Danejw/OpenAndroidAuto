@@ -75,8 +75,23 @@ private fun isSettingsOnly(categories: Set<String>): Boolean =
             !it.startsWith(CarAppInfo.CATEGORY_PREFIX + "FEATURE_")
     }
 
+/** Select the visible entry for each app without dropping its internally addressable services. */
+internal fun <T> primaryLauncherServices(
+    services: List<T>,
+    packageName: (T) -> String,
+    navigation: (T) -> Boolean,
+    serviceName: (T) -> String,
+): List<T> = services
+    .filter { packageName(it) != "com.google.android.projection.gearhead" }
+    .sortedWith(compareByDescending<T> { navigation(it) }.thenBy { serviceName(it) })
+    .distinctBy(packageName)
+
 /** Finds Car App Library apps: services answering `androidx.car.app.CarAppService`. */
 object CarAppCatalog {
+    /** One user-facing icon per package; the complete catalog remains available for explicit intents. */
+    fun launcherEntries(found: List<CarAppInfo>): List<CarAppInfo> =
+        primaryLauncherServices(found, { it.packageName }, { it.isNavigation }, { it.service.className })
+
     /** Whether AARE may bind a car service guarded by [permission] (null: anyone may). */
     internal fun canBind(permission: String?, granted: (String) -> Boolean): Boolean = permission == null || granted(permission)
 
@@ -92,7 +107,7 @@ object CarAppCatalog {
             else @Suppress("DEPRECATION") pm.queryIntentServices(intent, flags)
         return found.mapNotNull { ri ->
             val si = ri.serviceInfo ?: return@mapNotNull null
-            if (si.packageName == context.packageName) return@mapNotNull null
+            if (si.packageName == context.packageName || !si.exported) return@mapNotNull null
             // Some car services only let Google's own car app bind them (Google's own Assistant, behind
             // gearhead's START_PROJECTED_ACTIVITY): listed, they would only ever fail to start.
             if (!canBind(si.permission) { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }) return@mapNotNull null

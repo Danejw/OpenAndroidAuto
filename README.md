@@ -124,9 +124,10 @@ Signed releases use a persistent fork-specific signing key. See [release signing
 
 ### Set up and connect
 
-1. Open OpenAndroidAuto and go through *Finish setting up*: permissions, notification access (for
-   messages, directions from Google Maps and Waze, and what's playing) and
-   [car audio](https://github.com/prototux/AARE/wiki/Car-audio).
+1. Open OpenAndroidAuto and complete *Finish setting up*: allow permissions, notification access
+   (messages, directions and now playing), and car audio. The audio row opens Android's consent
+   dialog directly when needed. Standard setup does not require Shizuku or root.
+   [Car audio details](https://github.com/prototux/AARE/wiki/Car-audio).
 2. Have a look at the settings pages (car screen, apps, voice assistant, messages, car audio,
    connection). They mirror Android Auto's.
 3. Plug the phone into the car's Android Auto USB port. For wireless, pair it with the car over
@@ -162,6 +163,12 @@ On the wiki: [Using OpenAndroidAuto](https://github.com/prototux/AARE/wiki/Using
 Which apps appear, the phone screen, the browser and car data are on the wiki: [Apps](https://github.com/prototux/AARE/wiki/Apps).
 
 ### Which apps appear
+
+The launcher shows a primary native car service per application, not every exported service. It
+cannot guarantee that a discovered media service accepts this host. If media access is refused,
+try starting audio on the phone; availability of playback controls depends on the app. Messages
+are from active notifications, not the complete conversation history. Use Advanced > Connection
+log to report connection failures. Ordinary phone app projection is a separate feature.
 
 On the wiki: [Apps](https://github.com/prototux/AARE/wiki/Apps#which-apps-appear).
 

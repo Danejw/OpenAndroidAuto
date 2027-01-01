@@ -786,9 +786,10 @@ class CarRuntime(
         val assistantPkg = assistantPackage()
         carApps.clear()
         val entries = ArrayList<CarAppEntry>()
-        for (app in found) {
+        // Keep every service addressable for internal intents, but only expose one launcher entry per app.
+        for (app in found) carApps[carId(app)] = app
+        for (app in CarAppCatalog.launcherEntries(found)) {
             val id = carId(app)
-            carApps[id] = app
             val kind = when {
                 app.isNavigation -> CarAppKind.NAVIGATION
                 app.packageName == assistantPkg -> CarAppKind.ASSISTANT
