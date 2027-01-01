@@ -120,7 +120,7 @@ to stay up to date. OpenAndroidAuto also tells you on its home screen when a new
 also has the Magisk module (rooted phones, see [Car audio](https://github.com/prototux/AARE/wiki/Car-audio); deprecated, removed in the
 next release) and the desktop head unit.
 
-Fork builds use separate signing keys. Back up settings before switching builds. Android may require uninstalling a differently signed build first, which deletes its local data.
+Signed releases use a persistent fork-specific signing key. See [release signing and publishing](docs/release-signing.md). Back up settings before switching builds. Android may require uninstalling a differently signed build first, which deletes its local data.
 
 ### Set up and connect
 
