@@ -88,6 +88,7 @@ internal class MediaDiscovery(private val context: Context, private val scope: C
             for (ri in pm.services(Intent(action))) {
                 val si = ri.serviceInfo ?: continue
                 if (si.packageName == context.packageName || !si.exported) continue
+                if (si.permission != null && context.checkSelfPermission(si.permission) != PackageManager.PERMISSION_GRANTED) continue
                 if (si.packageName !in services) services[si.packageName] = ri
             }
         }

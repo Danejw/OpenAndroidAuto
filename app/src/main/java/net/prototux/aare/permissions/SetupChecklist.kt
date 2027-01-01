@@ -10,10 +10,8 @@ import net.prototux.aare.privileged.PrivilegedState
  * audio. The other capabilities are asked for on the screen of the feature that uses them.
  */
 object SetupChecklist {
-    /** A row, with the capability it checks (none for the Shizuku shortcut and for audio, which is any capture method). */
+    /** A row, with the capability it checks (none for audio, which is any capture method). */
     enum class Item(val capability: Capability?) {
-        /** "Grant AARE's permissions with Shizuku": a shortcut, shown while Shizuku can grant a missing row. */
-        SHIZUKU_GRANT(null),
         PERMISSIONS(Capability.RUNTIME_PERMISSIONS),
         NOTIFICATION_ACCESS(Capability.NOTIFICATION_LISTENER),
         AUDIO(null),
@@ -35,11 +33,9 @@ object SetupChecklist {
         val checked = Item.entries.mapNotNull { it.capability }.filter { it.appliesOn(privileged.sdk) }
         val audio = audio(has, privileged)
         if (checked.all(has) && audio) return emptyList()
-        val shizuku = privileged.setupGrants && checked.any { it.shizukuGrant != null && !has(it) }
         return Item.entries.mapNotNull { item ->
             val c = item.capability
             when {
-                item == Item.SHIZUKU_GRANT -> Row(item, false).takeIf { shizuku }
                 item == Item.AUDIO -> Row(item, audio)
                 c != null && c in checked -> Row(item, has(c))
                 else -> null

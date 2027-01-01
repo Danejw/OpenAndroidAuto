@@ -226,7 +226,7 @@
     <string name="setup_check_permissions_subtitle">Microphone, location, Bluetooth, nearby Wi-Fi, notifications, calls, contacts and calendar</string>
     <string name="setup_check_notification_access_title">Notification access</string>
     <string name="setup_check_notification_access_subtitle">Messages, directions from Google Maps and Waze, now playing</string>
-    <string name="setup_check_audio_subtitle">Let the phone\'s sound reach the car</string>
+    <string name="setup_check_audio_subtitle">Allow Android to send your phone\'s audio to the car</string>
     <string name="setup_action_set_up">Set up</string>
     <string name="setup_legacy_title">OpenAndroidAuto\'s legacy version</string>
     <string name="setup_legacy_message">This version of OpenAndroidAuto is for Android 6. From now on it\'s maintained in best effort: it lasts for as long as the libraries OpenAndroidAuto is built with still run there. On Android 7 or newer, install the normal version over this one: your settings stay.</string>
@@ -660,7 +660,7 @@
     <string name="app_list_highlight_tray">Lit tray</string>
     <string name="app_list_highlight_none">Only bigger</string>
     <string name="setup_section_app_list">In the car\'s app list</string>
-    <string name="setup_app_list_hint">Switch off the apps you don\'t want in the car.</string>
+    <string name="setup_app_list_hint">These apps offer car interfaces or media services. Availability depends on each app. Switch off entries you don\'t need.</string>
     <string name="setup_app_list_loading">Looking for apps…</string>
     <string name="setup_app_group_nav">Navigation and car apps</string>
     <string name="setup_app_list_no_nav">None yet: install CoMaps, Organic Maps or another Android Auto app.</string>
@@ -1240,7 +1240,7 @@
     <string name="media_error_fix">Fix</string>
     <string name="media_error_no_service">%1$s has no media service</string>
     <string name="media_error_not_responding">%1$s is not responding</string>
-    <string name="media_error_refused">%1$s did not accept the connection</string>
+    <string name="media_error_refused">%1$s blocks library access. Try starting audio on your phone.</string>
     <string name="media_error_connect">Could not connect to %1$s</string>
     <string name="media_error_open">Could not open %1$s</string>
     <string name="media_error_not_connected">%1$s is not connected</string>
@@ -1269,7 +1269,7 @@
     <string name="msg_listener_not_ready">Nothing to see here yet</string>
     <string name="msg_reply_sent">Reply sent</string>
     <string name="msg_reply_rejected">%1$s didn\'t accept the reply</string>
-    <string name="msg_no_new_messages">No new messages from %1$s</string>
+    <string name="msg_no_new_messages">No new notifications from %1$s. Full chat history is not available here.</string>
     <string name="msg_reading_aloud_hint">%1$s. Messages are read aloud while driving.</string>
     <string name="msg_action_read_aloud">Read aloud</string>
     <string name="msg_action_mark_read">Mark as read</string>

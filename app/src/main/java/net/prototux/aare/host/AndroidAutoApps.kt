@@ -77,7 +77,7 @@ object AndroidAutoApps {
     /** Media apps, as the car's launcher lists them (see MediaDiscovery): one per package. */
     fun mediaApps(context: Context, iconSizePx: Int = 128): List<PhoneApp> {
         val pm = context.packageManager
-        return mediaPackages(pm).filter { it != context.packageName }.mapNotNull { pkg ->
+        return mediaPackages(context).filter { it != context.packageName }.mapNotNull { pkg ->
             runCatching {
                 val app = pm.getApplicationInfo(pkg, 0)
                 PhoneApp(pkg, app.loadLabel(pm).toString(), runCatching { app.loadIcon(pm).toBitmap(iconSizePx, iconSizePx) }.getOrNull())
@@ -88,7 +88,7 @@ object AndroidAutoApps {
     /** Apps declaring Android Auto support that AARE lists neither as car apps ([carApps]) nor as media or messaging apps. */
     fun unsupported(context: Context, carApps: Collection<String>, iconSizePx: Int = 96): List<UnsupportedCarApp> {
         val pm = context.packageManager
-        val shown = carApps.toSet() + mediaPackages(pm)
+        val shown = carApps.toSet() + mediaPackages(context)
         return declaring(context)
             .filter { (app, uses) -> app.packageName !in shown && !isMessaging(app.packageName, uses) }
             .map { (app, uses) ->
@@ -113,10 +113,12 @@ object AndroidAutoApps {
     }
 
     /** Packages with a media browser service, which AARE lists as media apps (see MediaDiscovery). */
-    private fun mediaPackages(pm: PackageManager): Set<String> =
+    private fun mediaPackages(context: Context): Set<String> =
         listOf(MediaDiscovery.ACTION_MEDIA3_LIBRARY, MediaDiscovery.ACTION_LEGACY_BROWSER).flatMap { action ->
-            @Suppress("DEPRECATION") pm.queryIntentServices(Intent(action), 0)
-                .mapNotNull { ri -> ri.serviceInfo?.takeIf { it.exported }?.packageName }
+            @Suppress("DEPRECATION") context.packageManager.queryIntentServices(Intent(action), 0)
+                .mapNotNull { ri -> ri.serviceInfo?.takeIf { si ->
+                    si.exported && (si.permission == null || context.checkSelfPermission(si.permission) == PackageManager.PERMISSION_GRANTED)
+                }?.packageName }
         }.toSet()
 
     private fun reason(uses: Set<String>): String = when {

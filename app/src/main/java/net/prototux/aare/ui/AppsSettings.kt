@@ -93,7 +93,7 @@ internal fun AppsCard(settings: Settings) {
     val launcher = rememberPrivileged().appLauncher
     val lists by produceState<LauncherLists?>(null, picks, launcher) {
         value = withContext(Dispatchers.IO) {
-            val car = CarAppCatalog.query(ctx)
+            val car = CarAppCatalog.launcherEntries(CarAppCatalog.query(ctx))
             val carPkgs = car.mapTo(HashSet()) { it.packageName }
             val messaging = AndroidAutoApps.messagingApps(ctx)
             val messagingOnly = AndroidAutoApps.messagingOnly(messaging)
