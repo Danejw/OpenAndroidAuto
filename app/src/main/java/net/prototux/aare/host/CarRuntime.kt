@@ -499,10 +499,17 @@ class CarRuntime(
 
     /** The car's driving signal (parked or not), before the passenger-mode setting. */
     private var carDriving = false
+    private var carDrivingKnown = false
+
+    // Ordinary app projection requires an actual non-driving report. Never infer permission
+    // from the preview, a missing signal, or the passenger-mode setting.
+    var phoneAppLaunchAllowed by mutableStateOf(false)
+        private set
 
     /** The car says it's moving (true) or parked. */
     fun carDriving(driving: Boolean) {
         carDriving = driving
+        carDrivingKnown = true
         applyScreenSettings()
     }
 
@@ -543,6 +550,10 @@ class CarRuntime(
         val restricted = (carDriving || carMoving) && !settings.ignoreDriving
         val changed = ui.drivingRestricted != restricted
         ui.drivingRestricted = restricted
+        phoneAppLaunchAllowed = net.prototux.aare.mirror.phoneAppUseAllowed(
+            primary && phoneScreenAllowed && !stopped, carDrivingKnown,
+            carDriving, carMoving, restricted, settings.ignoreDriving,
+        )
         // A phone assistant shown through the launcher is parked only, like other launched apps.
         if (ui.drivingRestricted) ui.assistantStandalonePkg = null
         // The Cockpit's track pages (timed runs, lap timer, dyno) are parked only too.
@@ -734,6 +745,7 @@ class CarRuntime(
 
     fun stop() {
         stopped = true
+        phoneAppLaunchAllowed = false
         running.remove(this)
         // The video is the car's while a car is connected: closing the preview on the phone leaves it
         // alone. At once, not posted: the end of the session gives the player its sound on the phone back.

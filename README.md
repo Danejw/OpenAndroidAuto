@@ -168,7 +168,7 @@ The launcher shows a primary native car service per application, not every expor
 cannot guarantee that a discovered media service accepts this host. If media access is refused,
 try starting audio on the phone; availability of playback controls depends on the app. Messages
 are from active notifications, not the complete conversation history. Use Advanced > Connection
-log to report connection failures. Ordinary phone app projection is a separate feature.
+log to report connection failures. Ordinary phone app projection is a separate feature. The Phone screen's app picker uses the normal Android launcher and screen-sharing permissions without a privileged helper. It requires the vehicle's stopped signal, an unlocked phone and the existing capture and accessibility consent. Android can deny a background launch; the user must open the selected app on the phone in that case. Protected windows are not bypassed.
 
 On the wiki: [Apps](https://github.com/prototux/AARE/wiki/Apps#which-apps-appear).
 
