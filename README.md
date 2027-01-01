@@ -1,9 +1,8 @@
-# AARE
+# OpenAndroidAuto
 
-[<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/prototux/AARE)
-[<img src="https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Join the Discord server" height="40">](https://discord.gg/FHVPUWHU6E)
+Independent GPL-3.0 fork of [AARE](https://github.com/prototux/AARE). This fork is maintained by Danejw. Screenshots, compatibility reports and wiki guides come from upstream. This project is independent of Google.
 
-**Android Auto, without Google.** AARE is an open-source replacement for the phone side of
+**Android Auto, without Google.** OpenAndroidAuto is an open-source replacement for the phone side of
 Android Auto. Plug your phone into the car, or connect wirelessly, and get your navigation, music,
 messages and voice assistant on the car's screen, with the apps *you* choose. No Google Play
 Services, no account.
@@ -33,8 +32,8 @@ Services, no account.
 
 **Looks the way you want**
 
-- **Eight styles:** AARE, Android Auto, Android Auto (2019), CarPlay, Material You, High contrast,
-  Night and Retro, with an accent colour of your choice ([see them below](https://github.com/prototux/AARE/wiki/Using-AARE#styles)).
+- **Eight styles:** OpenAndroidAuto, Android Auto, Android Auto (2019), CarPlay, Material You, High contrast,
+  Night and Retro, with an accent colour of your choice ([see them below](https://github.com/prototux/AARE/wiki/Using-OpenAndroidAuto#styles)).
 - **Your dashboard:** map, music, next calendar event, latest notification and weather, shown,
   hidden and ordered as you like, over a wallpaper or your own photo.
 - **Your own cards:** clocks and gauges drawn like smartwatch faces, from
@@ -51,7 +50,7 @@ Services, no account.
 
 **Private and open**
 
-- No Google services and no tracking. The only connections AARE makes itself: the weather
+- No Google services and no tracking. The only connections OpenAndroidAuto makes itself: the weather
   ([Open-Meteo](https://open-meteo.com/), approximate position) and the update check (GitHub), both
   can be turned off, and the certificate download you ask for (or turn on to keep it up to date).
 - GPL-3.0, in 20 languages.
@@ -60,9 +59,9 @@ Services, no account.
 
 The long guides are on the [wiki](https://github.com/prototux/AARE/wiki/Home):
 
-- [Tested head units](https://github.com/prototux/AARE/wiki/Tested-head-units): the cars people tried AARE in, and how it went.
+- [Tested head units](https://github.com/prototux/AARE/wiki/Tested-head-units): the cars people tried OpenAndroidAuto in, and how it went.
 - [AA key extraction](https://github.com/prototux/AARE/wiki/AA-key-extraction): getting Android Auto's certificate for head units that need it.
-- [Using AARE](https://github.com/prototux/AARE/wiki/Using-AARE): the car screen, the styles and the voice assistant.
+- [Using OpenAndroidAuto](https://github.com/prototux/AARE/wiki/Using-OpenAndroidAuto): the car screen, the styles and the voice assistant.
 - [Apps](https://github.com/prototux/AARE/wiki/Apps): which apps appear, the phone screen, the browser and car data, and apps Google locks.
 - [Car audio](https://github.com/prototux/AARE/wiki/Car-audio): how the phone's sound gets to the car.
 - [Troubleshooting](https://github.com/prototux/AARE/wiki/Troubleshooting): when something's off, VPNs, and living next to Google's Android Auto.
@@ -71,13 +70,13 @@ The long guides are on the [wiki](https://github.com/prototux/AARE/wiki/Home):
 ## Will it work in my car?
 
 > [!NOTE]
-> **AARE has been tried in 116 cars so far** ([the list](https://github.com/prototux/AARE/wiki/Tested-head-units)): 51 work, 32
+> **Upstream has been tried in 116 cars so far** ([the list](https://github.com/prototux/AARE/wiki/Tested-head-units)): 51 work, 32
 > work with issues and 33 don't work yet. Most factory head units only accept Android Auto's
-> own certificate: AARE downloads it with one tap ([AA key extraction](https://github.com/prototux/AARE/wiki/AA-key-extraction)).
+> own certificate: OpenAndroidAuto downloads it with one tap ([AA key extraction](https://github.com/prototux/AARE/wiki/AA-key-extraction)).
 > Every car is a bit different, so try it **parked** first, and please
-> [report your car](https://github.com/prototux/AARE/issues/new/choose), whether it works or not.
+> [report your car](https://github.com/Danejw/OpenAndroidAuto/issues/new/choose), whether it works or not.
 
-**Contents:** [Getting started](#getting-started) · [Using AARE](#using-aare) ·
+**Contents:** [Getting started](#getting-started) · [Using OpenAndroidAuto](#using-aare) ·
 [Apps](#apps) · [Car audio](#car-audio) · [Compatibility](#compatibility) ·
 [For developers](#for-developers) · [Thanks](#thanks)
 
@@ -85,7 +84,7 @@ The long guides are on the [wiki](https://github.com/prototux/AARE/wiki/Home):
 
 ### What you need
 
-- A phone with **Android 7** or newer; some features need Android 8 or newer, and AARE shows a
+- A phone with **Android 7** or newer; some features need Android 8 or newer, and OpenAndroidAuto shows a
   one-time notice of what's limited when it's running on Android 7.
 - On **Android 6**, take the APK whose name ends in `-legacy`. It's the same app, built with older
   libraries and maintained in best effort: it lasts for as long as those allow it.
@@ -102,7 +101,7 @@ The long guides are on the [wiki](https://github.com/prototux/AARE/wiki/Home):
 
   Car audio by screen capture asks for Android's consent again after every restart or update.
   Optional: run `adb shell appops set net.prototux.aare PROJECT_MEDIA allow` once from a computer,
-  and Android gives it without asking; AARE then takes it back by itself. The Car audio page shows
+  and Android gives it without asking; OpenAndroidAuto then takes it back by itself. The Car audio page shows
   the same tip until it's set.
 
   On Android 17, wireless head units and the head unit server's network mode also need the
@@ -114,29 +113,26 @@ The long guides are on the [wiki](https://github.com/prototux/AARE/wiki/Home):
 
 ### Install
 
-Download `aare-<version>.apk` from the [releases](https://github.com/prototux/AARE/releases) and
-open it on the phone (or `adb install -r aare-<version>.apk`), or get it with
-[Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/prototux/AARE)
-to stay up to date. AARE also tells you on its home screen when a new release is out. Each release
+Download `OpenAndroidAuto-<version>.apk` from the [releases](https://github.com/Danejw/OpenAndroidAuto/releases) and
+open it on the phone (or `adb install -r OpenAndroidAuto-<version>.apk`), or get it with
+[Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Danejw/OpenAndroidAuto)
+to stay up to date. OpenAndroidAuto also tells you on its home screen when a new release is out. Each release
 also has the Magisk module (rooted phones, see [Car audio](https://github.com/prototux/AARE/wiki/Car-audio); deprecated, removed in the
 next release) and the desktop head unit.
 
-Releases are signed with AARE's release key, SHA-256
-`63:EF:0D:E1:DB:2C:09:BB:7F:B2:5C:E7:EA:4A:DC:35:38:AF:42:3B:88:52:78:B5:9D:F2:88:9C:7F:18:28:6F`.
-Builds you make yourself are signed with your own debug key, so switching between the two needs
-an uninstall first.
+Fork builds use separate signing keys. Back up settings before switching builds. Android may require uninstalling a differently signed build first, which deletes its local data.
 
 ### Set up and connect
 
-1. Open AARE and go through *Finish setting up*: permissions, notification access (for
+1. Open OpenAndroidAuto and go through *Finish setting up*: permissions, notification access (for
    messages, directions from Google Maps and Waze, and what's playing) and
    [car audio](https://github.com/prototux/AARE/wiki/Car-audio).
 2. Have a look at the settings pages (car screen, apps, voice assistant, messages, car audio,
    connection). They mirror Android Auto's.
 3. Plug the phone into the car's Android Auto USB port. For wireless, pair it with the car over
    Bluetooth first. If Google's Android Auto is installed too, Android asks which app to use:
-   choose AARE and *Always*.
-4. The first time, AARE asks you to **Trust** the car's certificate (a notification, or AARE's
+   choose OpenAndroidAuto and *Always*.
+4. The first time, OpenAndroidAuto asks you to **Trust** the car's certificate (a notification, or OpenAndroidAuto's
    home screen). Tap it and connect again.
 5. To try it without a car, tap **Preview car screen**: it shows the car screen on the phone, with
    the same apps.
@@ -145,21 +141,21 @@ an uninstall first.
 
 The steps are on the wiki: [AA key extraction](https://github.com/prototux/AARE/wiki/AA-key-extraction).
 
-## Using AARE
+## Using OpenAndroidAuto
 
-The car screen, the styles and the voice assistant are on the wiki: [Using AARE](https://github.com/prototux/AARE/wiki/Using-AARE).
+The car screen, the styles and the voice assistant are on the wiki: [Using OpenAndroidAuto](https://github.com/prototux/AARE/wiki/Using-OpenAndroidAuto).
 
 ### The car screen
 
-On the wiki: [Using AARE](https://github.com/prototux/AARE/wiki/Using-AARE#the-car-screen).
+On the wiki: [Using OpenAndroidAuto](https://github.com/prototux/AARE/wiki/Using-OpenAndroidAuto#the-car-screen).
 
 ### Styles
 
-On the wiki: [Using AARE](https://github.com/prototux/AARE/wiki/Using-AARE#styles).
+On the wiki: [Using OpenAndroidAuto](https://github.com/prototux/AARE/wiki/Using-OpenAndroidAuto#styles).
 
 ### Voice assistant
 
-On the wiki: [Using AARE](https://github.com/prototux/AARE/wiki/Using-AARE#voice-assistant).
+On the wiki: [Using OpenAndroidAuto](https://github.com/prototux/AARE/wiki/Using-OpenAndroidAuto#voice-assistant).
 
 ## Apps
 
@@ -187,7 +183,7 @@ Cars and troubleshooting are on the wiki: [Tested head units](https://github.com
 
 ### Tested on real head units
 
-The list of cars people tried AARE in is on the wiki: [Tested head units](https://github.com/prototux/AARE/wiki/Tested-head-units).
+The list of cars people tried OpenAndroidAuto in is on the wiki: [Tested head units](https://github.com/prototux/AARE/wiki/Tested-head-units).
 
 ### When something's off
 
@@ -234,10 +230,10 @@ On the wiki: [Developers](https://github.com/prototux/AARE/wiki/Developers#layou
 Bug reports and pull requests are welcome; development is also discussed on the
 [Discord server](https://discord.gg/FHVPUWHU6E). Reports from real cars are the most useful: say which
 head unit (make, model, year, or the open-source software it runs), USB or wireless, and attach
-AARE's connection log (*Advanced > Verbose protocol log*), or `adb logcat` output around the
+OpenAndroidAuto's connection log (*Advanced > Verbose protocol log*), or `adb logcat` output around the
 connection (`adb logcat | grep -i aare`).
 
-Without adb, turn on *Developer mode* in *Advanced*: AARE then copies what it logs to text
+Without adb, turn on *Developer mode* in *Advanced*: OpenAndroidAuto then copies what it logs to text
 files in `Android/data/net.prototux.aare/files/debug` (Android 11 and later; on Android 8-10 in its
 private storage), which *Save developer log* exports. *Hide personal data* (on by default) masks the
 addresses, network and device names it recognises, but read the file before attaching it. Turning
@@ -253,7 +249,7 @@ too, or stays touch-only with a reason in `CarScreenReachabilityCheckTest`'s all
 
 ### Most valuable contributors
 
-[@dustfeather](https://github.com/dustfeather) did a security review of AARE and fixed what it found. They also made the first test of AARE in a real car.
+[@dustfeather](https://github.com/dustfeather) did a security review of OpenAndroidAuto and fixed what it found. They also made the first test of OpenAndroidAuto in a real car.
 
 - the protocol: the handshake order enforced, fragment reassembly capped;
 - trust: new or changed head unit certificates need your approval, and the developer head unit server is reachable through adb only unless you open it to the network;
@@ -262,7 +258,7 @@ too, or stays touch-only with a reason in `CarScreenReachabilityCheckTest`'s all
 - the phone screen off by default and paused while the phone is locked;
 - GitHub Actions pinned to commits, and Dependabot.
 
-[@HyperCriSiS](https://github.com/HyperCriSiS) ported their fork into AARE and kept fixing it:
+[@HyperCriSiS](https://github.com/HyperCriSiS) ported their fork into OpenAndroidAuto and kept fixing it:
 
 - 1.5.0: the fork's fixes: the certificate kept and the Trust button that stays after a dropped link, car apps' permission prompts, navigation apps out of the messaging list, the map card clear of its buttons, and white app icons that stay visible on light themes;
 - 1.6.0: the fork's features: settings backup, the car rail's own apps and compact size, the calendar agenda, split screen, video from media apps, the assistant on the car screen and its car links;
@@ -302,7 +298,7 @@ too, or stays touch-only with a reason in `CarScreenReachabilityCheckTest`'s all
 
 ### Head-unit reports
 
-Thank you for trying AARE in your car. The cars are listed on the wiki: [Tested head units](https://github.com/prototux/AARE/wiki/Tested-head-units).
+Thank you for trying OpenAndroidAuto in your car. The cars are listed on the wiki: [Tested head units](https://github.com/prototux/AARE/wiki/Tested-head-units).
 
 [@5A52](https://github.com/5A52), [@6600024d](https://github.com/6600024d), [@a-tse](https://github.com/a-tse), [@AlexDalas](https://github.com/AlexDalas), [@AlexeyBugrov](https://github.com/AlexeyBugrov), [@alkralor](https://github.com/alkralor), [@alv982](https://github.com/alv982), [@amrafa](https://github.com/amrafa), [@arjan-s](https://github.com/arjan-s), [@balkie31](https://github.com/balkie31), [@bbkmanu](https://github.com/bbkmanu), [@bosi72](https://github.com/bosi72), [@breversa](https://github.com/breversa), [@c1fr1](https://github.com/c1fr1), [@cadecomposer](https://github.com/cadecomposer), [@Captainyamez](https://github.com/Captainyamez), [@carelinus](https://github.com/carelinus), [@cfercl](https://github.com/cfercl), [@cinaeco](https://github.com/cinaeco), [@dani203](https://github.com/dani203), [@dazhbog](https://github.com/dazhbog), [@djshag01](https://github.com/djshag01), [@don2ccc](https://github.com/don2ccc), [@essys](https://github.com/essys), [@F4FXL](https://github.com/F4FXL), [@fazlee712](https://github.com/fazlee712), [@filipeniquini](https://github.com/filipeniquini), [@frasty](https://github.com/frasty), [@gbakeman](https://github.com/gbakeman), [@gguzzina](https://github.com/gguzzina), [@Gh61](https://github.com/Gh61), [@gitzone83](https://github.com/gitzone83), [@gogoSpace](https://github.com/gogoSpace), [@gralco](https://github.com/gralco), [@Guarmanda](https://github.com/Guarmanda), [@hisemam-beep](https://github.com/hisemam-beep), [@imjustanotherdude](https://github.com/imjustanotherdude), [@innersh4rK](https://github.com/innersh4rK), [@jackburton79](https://github.com/jackburton79), [@JackWeebguy](https://github.com/JackWeebguy), [@Jojo09092007](https://github.com/Jojo09092007), [@JVKeller](https://github.com/JVKeller), [@KiralyCraft](https://github.com/KiralyCraft), [@koanya](https://github.com/koanya), [@kusznier](https://github.com/kusznier), [@l0rdg3x](https://github.com/l0rdg3x), [@Lenrock67](https://github.com/Lenrock67), [@linuxdoggo](https://github.com/linuxdoggo), [@LittleWorm101](https://github.com/LittleWorm101), [@MadMick69](https://github.com/MadMick69), [@manugerahgunawan](https://github.com/manugerahgunawan), [@masterjuggler](https://github.com/masterjuggler), [@matthias-hoste](https://github.com/matthias-hoste), [@MattMaaaan](https://github.com/MattMaaaan), [@Mcheimech](https://github.com/Mcheimech), [@megadrive](https://github.com/megadrive), [@merdely](https://github.com/merdely), [@mirchisait](https://github.com/mirchisait), [@Murilesco](https://github.com/Murilesco), [@NitpickyPrick](https://github.com/NitpickyPrick), [@NorwegianGoat](https://github.com/NorwegianGoat), [@notsobadd](https://github.com/notsobadd), [@opalek84](https://github.com/opalek84), [@paulhiggs](https://github.com/paulhiggs), [@PCCV](https://github.com/PCCV), [@pgwipeout](https://github.com/pgwipeout), [@Pouch11](https://github.com/Pouch11), [@PuffinDro](https://github.com/PuffinDro), [@QuirtTheDirt](https://github.com/QuirtTheDirt), [@ranjowd](https://github.com/ranjowd), [@Raunholt](https://github.com/Raunholt), [@realdcre](https://github.com/realdcre), [@Reikaze](https://github.com/Reikaze), [@remyzerems](https://github.com/remyzerems), [@rgvxsthi](https://github.com/rgvxsthi), [@Rikardogonc](https://github.com/Rikardogonc), [@RogerAlbrecht](https://github.com/RogerAlbrecht), [@rogerngks](https://github.com/rogerngks), [@rtdtwo](https://github.com/rtdtwo), [@RuneFFF](https://github.com/RuneFFF), [@rutgerputter](https://github.com/rutgerputter), [@Shane11r](https://github.com/Shane11r), [@sheshuv](https://github.com/sheshuv), [@sneak0929](https://github.com/sneak0929), [@SoldierDragon](https://github.com/SoldierDragon), [@spasticmonkey55-glitch](https://github.com/spasticmonkey55-glitch), [@spawnedc](https://github.com/spawnedc), [@Stuart2423](https://github.com/Stuart2423), [@taage](https://github.com/taage), [@ThomasHawaii](https://github.com/ThomasHawaii), [@tid41a](https://github.com/tid41a), [@toas-koas](https://github.com/toas-koas), [@Tux2609](https://github.com/Tux2609), [@tylertneal](https://github.com/tylertneal), [@uberhalit](https://github.com/uberhalit), [@urgali](https://github.com/urgali), [@WamuuWasAwaken](https://github.com/WamuuWasAwaken), [@wancyber](https://github.com/wancyber), [@wisemonkey](https://github.com/wisemonkey), [@xaoc7](https://github.com/xaoc7), [@xseadgdc](https://github.com/xseadgdc), [@Zeit08](https://github.com/Zeit08), [@Zepmann](https://github.com/Zepmann), [@zx-noregrets-xz](https://github.com/zx-noregrets-xz)
 

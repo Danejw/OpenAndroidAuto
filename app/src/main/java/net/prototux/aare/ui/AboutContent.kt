@@ -4,9 +4,9 @@ import net.prototux.aare.R
 
 /** The project's own links, for the About screen. Not translatable: URLs, not UI text. */
 object AboutLinks {
-    const val REPOSITORY = "https://github.com/prototux/AARE"
-    const val ISSUES = "https://github.com/prototux/AARE/issues"
-    const val DISCUSSIONS = "https://github.com/prototux/AARE/discussions"
+    const val REPOSITORY = "https://github.com/Danejw/OpenAndroidAuto"
+    const val ISSUES = "https://github.com/Danejw/OpenAndroidAuto/issues"
+    const val DISCUSSIONS = "https://github.com/Danejw/OpenAndroidAuto/discussions"
 
     /** Where a GitHub handle shown in the About screen's Thanks list opens to. */
     fun profile(handle: String) = "https://github.com/$handle"
@@ -122,7 +122,7 @@ object AboutOss {
         OssGroup(
             R.string.about_oss_protocol_title,
             listOf(
-                // aap/src/main/proto/aap_protobuf: AARE's modified copy of aasdk's protobuf/
+                // aap/src/main/proto/aap_protobuf: OpenAndroidAuto's modified copy of aasdk's protobuf/
                 // definitions - see aap/src/main/proto/NOTICE.md.
                 OssComponent("aasdk protocol definitions", "GPL-3.0-or-later", "https://github.com/opencardev/aasdk"),
             ),

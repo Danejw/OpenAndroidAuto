@@ -32,9 +32,9 @@ jobs:
           if-no-files-found: ignore
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: aare-debug-apk
+          name: OpenAndroidAuto-debug-apk
           path: app/build/outputs/apk/modern/debug/app-modern-debug.apk
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: aare-legacy-debug-apk
+          name: OpenAndroidAuto-legacy-debug-apk
           path: app/build/outputs/apk/legacy/debug/app-legacy-debug.apk

@@ -58,7 +58,7 @@ internal fun Setup(state: ProjectionService.State, refresh: Int, recheck: () -> 
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
         recheck()
         // Denied twice, a permission is no longer asked for: the request answers at once and the row
-        // would seem dead, so open AARE's system settings to grant it there.
+        // would seem dead, so open OpenAndroidAuto's system settings to grant it there.
         val blocked = activity != null && result.filterValues { !it }.keys.any {
             permissionBlocked(it in rationaleBefore, rationale(it), it in askedBefore)
         }
@@ -105,7 +105,7 @@ internal fun Setup(state: ProjectionService.State, refresh: Int, recheck: () -> 
     }
 }
 
-/** What "Grant AARE's permissions with Shizuku" did, one line per permission. */
+/** What "Grant OpenAndroidAuto's permissions with Shizuku" did, one line per permission. */
 @Composable
 private fun ShizukuGrantResult(items: List<ShizukuSetupClient.Item>, onDismiss: () -> Unit) {
     AlertDialog(
@@ -141,10 +141,10 @@ private fun ShizukuGrantResult(items: List<ShizukuSetupClient.Item>, onDismiss: 
 internal fun permissionBlocked(rationaleBefore: Boolean, rationaleAfter: Boolean, askedBefore: Boolean): Boolean =
     !rationaleAfter && (rationaleBefore || askedBefore)
 
-/** AARE's page in the system settings, where every permission and access can be granted by hand. */
+/** OpenAndroidAuto's page in the system settings, where every permission and access can be granted by hand. */
 internal fun appDetails(ctx: Context) = Capability.appDetails(ctx)
 
-/** Opens the screen that grants [capability] ([Capability.fixIntent]), else AARE's app settings. */
+/** Opens the screen that grants [capability] ([Capability.fixIntent]), else OpenAndroidAuto's app settings. */
 internal fun Context.openFix(capability: Capability) {
     val details = appDetails(this)
     val screen = capability.fixIntent(this) ?: details

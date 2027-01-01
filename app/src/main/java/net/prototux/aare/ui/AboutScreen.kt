@@ -41,7 +41,7 @@ private fun LicenceLine() {
     }
 }
 
-/** The About page: what AARE is, links to the project, and everyone who helped build it. */
+/** The About page: what OpenAndroidAuto is, links to the project, and everyone who helped build it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun AboutScreen() {

@@ -81,7 +81,7 @@ import rikka.shizuku.Shizuku
 /** The phone side: what's connected, what's set up, and the settings. */
 class MainActivity : ComponentActivity() {
     // Each time the app comes to the front, not only when it starts: a release published while
-    // AARE stayed in memory shows the next time it's opened (UpdateChecker limits how often it asks).
+    // OpenAndroidAuto stayed in memory shows the next time it's opened (UpdateChecker limits how often it asks).
     override fun onResume() {
         super.onResume()
         UpdateChecker.refresh(this)
@@ -93,10 +93,10 @@ class MainActivity : ComponentActivity() {
         applyDebugExtras(intent)
         setContent { PhoneTheme(dark = isSystemInDarkTheme()) { Surface(Modifier.fillMaxSize()) { Home() } } }
         if (savedInstanceState == null)
-            net.prototux.aare.audio.CaptureConsentActivity.takeBackIfSilent(this, ProjectionService.state.value.audioCapture, "AARE opened")
+            net.prototux.aare.audio.CaptureConsentActivity.takeBackIfSilent(this, ProjectionService.state.value.audioCapture, "OpenAndroidAuto opened")
     }
 
-    // singleTask: when AARE is already open, ./headunit.sh's intent arrives here.
+    // singleTask: when OpenAndroidAuto is already open, ./headunit.sh's intent arrives here.
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)

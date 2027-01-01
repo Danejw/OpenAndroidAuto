@@ -12,7 +12,7 @@ import java.net.URL
 import kotlin.concurrent.thread
 
 /**
- * Looks on GitHub for a newer AARE release and, if there is one, surfaces it as a warning on the
+ * Looks on GitHub for a newer OpenAndroidAuto release and, if there is one, surfaces it as a warning on the
  * home screen (no popup). On by default; switched off in Connection settings it never touches the
  * network. The check is one unauthenticated HTTPS request to the public releases API, each time the
  * app comes to the front but at most every [CHECK_EVERY_MS], never while a car is connected, and
@@ -21,8 +21,8 @@ import kotlin.concurrent.thread
  */
 object UpdateChecker {
     private const val TAG = "AareUpdate"
-    private const val LATEST = "https://api.github.com/repos/prototux/AARE/releases/latest"
-    private const val RELEASES = "https://github.com/prototux/AARE/releases/latest"
+    private const val LATEST = "https://api.github.com/repos/Danejw/OpenAndroidAuto/releases/latest"
+    private const val RELEASES = "https://github.com/Danejw/OpenAndroidAuto/releases/latest"
     /** A release published in the morning shows the same day, not up to a day later (once a day did). */
     private const val CHECK_EVERY_MS = 6 * 60 * 60 * 1000L
 
@@ -106,7 +106,7 @@ object UpdateChecker {
         c.connectTimeout = 8_000
         c.readTimeout = 8_000
         c.setRequestProperty("Accept", "application/vnd.github+json")
-        c.setRequestProperty("User-Agent", "AARE")
+        c.setRequestProperty("User-Agent", "OpenAndroidAuto")
         try {
             if (c.responseCode != HttpURLConnection.HTTP_OK) return null
             val json = JSONObject(c.inputStream.bufferedReader().use { it.readText() })

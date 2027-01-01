@@ -157,7 +157,7 @@ class ProjectionService : Service() {
     private var reconnectsUsed = 0
     /** When the dropped link that started the current reconnect series went down (elapsedRealtime). */
     private var reconnectDroppedAt = 0L
-    /** The user stopped AARE: nothing reconnects by itself after that. */
+    /** The user stopped OpenAndroidAuto: nothing reconnects by itself after that. */
     private var userEnded = false
     /** Watches the Bluetooth link of the wireless head unit [watchedAddress], see [watchBluetooth]. */
     private var bluetoothWatch: BroadcastReceiver? = null
@@ -181,7 +181,7 @@ class ProjectionService : Service() {
         net.prototux.aare.audio.PhoneMute.recover(this)
         // And the car's position left on the phone's location providers.
         PhoneLocationFeed.recover(this)
-        // Likewise a Wi-Fi approval a join killed mid-way left on (it covers every AARE request).
+        // Likewise a Wi-Fi approval a join killed mid-way left on (it covers every OpenAndroidAuto request).
         // Off the main thread: binding Shizuku's helper waits for an answer that comes there.
         thread(name = "wifi-approval-recover", isDaemon = true) { ShellWifi.recover(this, DiagAapLog) }
         thread(name = "sound-output-recover", isDaemon = true) { net.prototux.aare.audio.ForcedOutput.recover(this) }
@@ -446,7 +446,7 @@ class ProjectionService : Service() {
     /**
      * Reconnects a wireless session whose link dropped mid-drive: one connection attempt (without
      * the "car not ready" retries, which have their own budget) after each growing wait, until a
-     * session starts, the budget is spent, the user stops AARE or the car's Bluetooth disconnects.
+     * session starts, the budget is spent, the user stops OpenAndroidAuto or the car's Bluetooth disconnects.
      * A session that starts ends the series only once it has run for a while: if it drops again
      * soon, its onEnded continues this one.
      */
@@ -563,7 +563,7 @@ class ProjectionService : Service() {
     }
 
     /**
-     * The car was already connected over Bluetooth when AARE opened, so the ACL-connect broadcast
+     * The car was already connected over Bluetooth when OpenAndroidAuto opened, so the ACL-connect broadcast
      * that normally starts wireless never fired (#56). Find a connected wireless head unit and
      * start the flow. No-op (with a clear log) if a session is up or nothing is connected.
      */
@@ -745,7 +745,7 @@ class ProjectionService : Service() {
         startLocationBridge()
         // An update or a restart took the screen-capture consent with the service: take it back now if
         // Android gives it without asking. Android may refuse the start from the background (a car
-        // that isn't associated as a companion device, USB): then opening AARE takes it back.
+        // that isn't associated as a companion device, USB): then opening OpenAndroidAuto takes it back.
         net.prototux.aare.audio.CaptureConsentActivity.takeBackIfSilent(this, projection != null, "car connected")
     }
 
@@ -973,7 +973,7 @@ class ProjectionService : Service() {
         // BIND_INCLUDE_CAPABILITIES, so they only get location while locked if this service has the
         // location type (Android Auto's host has it). Without it their location requests go inactive
         // once the phone locks: the map stops following the car, or stays black when the app was
-        // never opened on the phone. Needs AARE's own location permission (already used for car GPS).
+        // never opened on the phone. Needs OpenAndroidAuto's own location permission (already used for car GPS).
         // The location type is from Android 10, unlike the microphone one.
         val location = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
             (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
@@ -981,7 +981,7 @@ class ProjectionService : Service() {
         val micType = if (mic) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0
         val locationType = if (location) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
         // Android 14 refuses either extra type when we were started from the background (USB,
-        // Bluetooth), the location one unless the user allowed AARE's location all the time: try
+        // Bluetooth), the location one unless the user allowed OpenAndroidAuto's location all the time: try
         // with both, then each, then neither.
         val attempts = listOf(types or micType or locationType, types or micType, types or locationType, types).distinct()
         runCatching {
@@ -992,7 +992,7 @@ class ProjectionService : Service() {
                     if (location && t and locationType == 0) {
                         Log.i(TAG, "no location foreground type: ${last?.message}")
                         log("navigation apps lose the position once the phone locks: car apps that only have the location " +
-                            "while in use need Location for car apps (Shizuku or root) or AARE opened once on the phone")
+                            "while in use need Location for car apps (Shizuku or root) or OpenAndroidAuto opened once on the phone")
                     }
                     if (mic && t and micType == 0) Log.i(TAG, "no microphone foreground type: ${last?.message}")
                     return@runCatching
@@ -1259,7 +1259,7 @@ class ProjectionService : Service() {
          * A wireless head unit appeared. Starting a foreground service from the background can be
          * refused; then a notification lets the driver start it with one tap.
          */
-        /** Try to connect to a car already on Bluetooth (#56): opening AARE, or enabling wireless. */
+        /** Try to connect to a car already on Bluetooth (#56): opening OpenAndroidAuto, or enabling wireless. */
         fun probeWireless(context: Context) {
             if (!Settings(context).wireless) return
             ContextCompat.startForegroundService(context, Intent(context, ProjectionService::class.java).setAction(ACTION_PROBE_WIRELESS))
@@ -1273,7 +1273,7 @@ class ProjectionService : Service() {
                 // Only Android 8 and newer keep a service from starting in the background.
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) { Log.w(TAG, "can't start", e); return }
                 Log.w(TAG, "can't start from background, asking the user", e)
-                DiagLog.add("wireless: Android didn't let AARE start in the background; tap the notification to connect")
+                DiagLog.add("wireless: Android didn't let OpenAndroidAuto start in the background; tap the notification to connect")
                 ensureChannel(context)
                 val pi = PendingIntent.getForegroundService(context, 2, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
                 context.getSystemService(NotificationManager::class.java).notify(2, notificationBuilder(context).setSmallIcon(R.drawable.ic_notification)

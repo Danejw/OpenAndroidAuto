@@ -29,7 +29,7 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("verbose_protocol_log", false)
         set(v) = prefs.edit { putBoolean("verbose_protocol_log", v) }
 
-    /** Copy everything AARE logs to text files (see [net.prototux.aare.devlog.DevLog]); off deletes them. */
+    /** Copy everything OpenAndroidAuto logs to text files (see [net.prototux.aare.devlog.DevLog]); off deletes them. */
     var developerMode: Boolean
         get() = prefs.getBoolean("developer_mode", false)
         set(v) = prefs.edit { putBoolean("developer_mode", v) }
@@ -71,7 +71,7 @@ class Settings(context: Context) {
     /**
      * For cars associated as companion devices (CarCompanion): have Shizuku approve the car's Wi-Fi
      * network request, so Android's "connect to device" dialog doesn't come back (WifiApproval).
-     * The network stays AARE's own app-only one. Off by default.
+     * The network stays OpenAndroidAuto's own app-only one. Off by default.
      */
     var companionWifiShizuku: Boolean
         get() = prefs.getBoolean("companion_wifi_shizuku", false)
@@ -80,7 +80,7 @@ class Settings(context: Context) {
     /**
      * The wireless bootstrap's order of answers (HandshakeChoice): [HandshakeChoice.AUTO] (the
      * standard order, or the one that last worked with that car), [HandshakeChoice.BUILT_IN] (what
-     * AARE always did) or [HandshakeChoice.ADAPTER]. The adapter order is never guessed.
+     * OpenAndroidAuto always did) or [HandshakeChoice.ADAPTER]. The adapter order is never guessed.
      */
     var wirelessCompatibility: String
         get() = prefs.getString("wireless_compatibility", null) ?: HandshakeChoice.AUTO
@@ -164,18 +164,18 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("constant_bitrate_video", false)
         set(v) = prefs.edit { putBoolean("constant_bitrate_video", v) }
 
-    /** Save the car screen's video to an MP4 while connected (CarScreenRecorder), in AARE's folder or the one picked (CaptureFolder). Switched off when the car disconnects. */
+    /** Save the car screen's video to an MP4 while connected (CarScreenRecorder), in OpenAndroidAuto's folder or the one picked (CaptureFolder). Switched off when the car disconnects. */
     var recordCarScreen: Boolean
         get() = prefs.getBoolean("record_car_screen", false)
         set(v) = prefs.edit { putBoolean("record_car_screen", v) }
 
-    /** Document-tree URI the user picked for car screenshots and recordings (CaptureFolder), or null for AARE's folder. */
+    /** Document-tree URI the user picked for car screenshots and recordings (CaptureFolder), or null for OpenAndroidAuto's folder. */
     var captureFolder: String?
         get() = prefs.getString("capture_folder", null)
         set(v) = prefs.edit { if (v == null) remove("capture_folder") else putString("capture_folder", v) }
 
     /**
-     * Apply the fixes AARE ships for specific head units (the built-in vehicles.json rules marked
+     * Apply the fixes OpenAndroidAuto ships for specific head units (the built-in vehicles.json rules marked
      * `optIn`: no wireless, video size, mixed navigation voice, EV fuel type, pixel aspect, "Exit to
      * car" naming). Off: every car behaves as it did before they were shipped, unless the user's
      * own vehicles.json turns them on for it.
@@ -216,12 +216,12 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("bluetooth_on_in_car", false)
         set(v) = prefs.edit { putBoolean("bluetooth_on_in_car", v) }
 
-    /** Turn Bluetooth off again after the drive, if AARE turned it on. */
+    /** Turn Bluetooth off again after the drive, if OpenAndroidAuto turned it on. */
     var bluetoothOffAfterCar: Boolean
         get() = prefs.getBoolean("bluetooth_off_after_car", false)
         set(v) = prefs.edit { putBoolean("bluetooth_off_after_car", v) }
 
-    /** AARE turned Bluetooth on and nobody turned it off since: kept here so a crash doesn't lose it. Not a user setting. */
+    /** OpenAndroidAuto turned Bluetooth on and nobody turned it off since: kept here so a crash doesn't lose it. Not a user setting. */
     var bluetoothTurnedOn: Boolean
         get() = prefs.getBoolean("bluetooth_turned_on", false)
         set(v) = prefs.edit { putBoolean("bluetooth_turned_on", v) }
@@ -240,7 +240,7 @@ class Settings(context: Context) {
 
     /**
      * The car screen's theme, an id from `CarThemes`. Before themes, the only choice was the style
-     * ("car_style"): CarPlay's keeps its look, everyone else gets AARE's.
+     * ("car_style"): CarPlay's keeps its look, everyone else gets OpenAndroidAuto's.
      */
     var carThemeId: String
         get() = prefs.getString("style_theme", null) ?: if (legacyCarPlay) "carplay" else "aare"
@@ -457,14 +457,14 @@ class Settings(context: Context) {
         set(v) = prefs.edit { putString("night_source", v) }
 
     /**
-     * Send navigation prompts spoken through AARE's voice engine to the car's guidance channel
-     * (needs AARE chosen as the phone's voice engine). Independent of [carAudio].
+     * Send navigation prompts spoken through OpenAndroidAuto's voice engine to the car's guidance channel
+     * (needs OpenAndroidAuto chosen as the phone's voice engine). Independent of [carAudio].
      */
     var carVoice: Boolean
         get() = prefs.getBoolean("car_voice", true)
         set(v) = prefs.edit { putBoolean("car_voice", v) }
 
-    /** The engine AARE's voice engine speaks with (package name), or null for the best installed. */
+    /** The engine OpenAndroidAuto's voice engine speaks with (package name), or null for the best installed. */
     var voiceEngine: String?
         get() = prefs.getString("voice_engine", null)
         set(v) = prefs.edit { if (v == null) remove("voice_engine") else putString("voice_engine", v) }
@@ -497,7 +497,7 @@ class Settings(context: Context) {
         set(v) = prefs.edit { putBoolean("keep_notifications_capturing", v) }
 
     /**
-     * Car audio at full volume: the loop back AARE records from gets full volume while it records,
+     * Car audio at full volume: the loop back OpenAndroidAuto records from gets full volume while it records,
      * as Android Auto sends, and the car sets the level. Off: the phone's media volume applies
      * (at its default, some 30 dB below full). Audio policy capture only. Off by default.
      */
@@ -507,7 +507,7 @@ class Settings(context: Context) {
 
     /**
      * A session recorded at full volume and hasn't closed cleanly since: the loop back may still be
-     * at full volume (AARE or its helper killed while recording), so the next capture puts it back.
+     * at full volume (OpenAndroidAuto or its helper killed while recording), so the next capture puts it back.
      */
     var carAudioFullVolumeLeft: Boolean
         get() = prefs.getBoolean("car_audio_full_volume_left", false)
@@ -534,7 +534,7 @@ class Settings(context: Context) {
         set(v) = prefs.edit { putBoolean("car_mic_for_phone_apps", v) }
 
     /**
-     * When the car's Bluetooth answers AARE's pairing request and the phone isn't paired with it,
+     * When the car's Bluetooth answers OpenAndroidAuto's pairing request and the phone isn't paired with it,
      * pair with that car (and only it) through Shizuku instead of Android's dialog, accepting only
      * the passkey the car sent over Android Auto (PairingCheck, BluetoothAutoPair). Android 12+. Off by default.
      */
@@ -599,14 +599,14 @@ class Settings(context: Context) {
         get() = prefs.getString("assistant_stop", ASSISTANT_STOP_VOICE_BUTTON) ?: ASSISTANT_STOP_VOICE_BUTTON
         set(v) = prefs.edit { putString("assistant_stop", v) }
 
-    /** Offer "Phone screen" in the car: the phone's own screen, for apps AARE can't host (Google Maps, Waze). */
+    /** Offer "Phone screen" in the car: the phone's own screen, for apps OpenAndroidAuto can't host (Google Maps, Waze). */
     var phoneScreen: Boolean
         get() = prefs.getBoolean("phone_screen", false)
         set(v) = prefs.edit { putBoolean("phone_screen", v) }
 
     /**
      * Launch ordinary phone apps on the car screen (NewPipe, emulators, a browser…): an opt-in
-     * convenience that needs root or Shizuku. These apps are not Android Auto apps; AARE mirrors
+     * convenience that needs root or Shizuku. These apps are not Android Auto apps; OpenAndroidAuto mirrors
      * their normal phone UI and injects the car's touches, so by default they are paused while
      * driving (see [standaloneDrivingRules]).
      */
@@ -816,7 +816,7 @@ class Settings(context: Context) {
 
     /**
      * When a drive starts, Shizuku or root starts the location bridge (LocationBridgeService), so car
-     * apps that only have the location while in use get the position although AARE started by
+     * apps that only have the location while in use get the position although OpenAndroidAuto started by
      * itself. On by default: it only acts where Shizuku or root is allowed.
      */
     var locationForCarApps: Boolean
@@ -838,7 +838,7 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("location_off_always", false)
         set(v) = prefs.edit { putBoolean("location_off_always", v) }
 
-    /** While connected, the car's GPS becomes the phone's location (needs AARE as mock location app). */
+    /** While connected, the car's GPS becomes the phone's location (needs OpenAndroidAuto as mock location app). */
     var carGpsForPhone: Boolean
         get() = prefs.getBoolean("car_gps", true)
         set(v) = prefs.edit { putBoolean("car_gps", v) }
@@ -924,7 +924,7 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("read_messages", false)
         set(v) = prefs.edit { putBoolean("read_messages", v) }
 
-    /** Cars AARE connected to: name to the last connection time (ms). */
+    /** Cars OpenAndroidAuto connected to: name to the last connection time (ms). */
     val knownCars: Map<String, Long>
         get() = prefs.getStringSet("known_cars", emptySet()).orEmpty().mapNotNull { e ->
             val i = e.lastIndexOf('\t')
@@ -943,10 +943,10 @@ class Settings(context: Context) {
         val kept = layouts.forgetCar(name)
         prefs.edit {
             putStringSet("known_cars", (knownCars - name).map { (n, t) -> "$n\t$t" }.toSet())
-            // Layouts from a newer AARE read as none here: left alone (kept is the same store then).
+            // Layouts from a newer OpenAndroidAuto read as none here: left alone (kept is the same store then).
             if (kept !== layouts) putString("dashboard_layouts", kept.toJson())
         }
-        // The pictures only its layouts used go too (kept is a store this AARE reads whole).
+        // The pictures only its layouts used go too (kept is a store this OpenAndroidAuto reads whole).
         if (kept !== layouts) kotlin.concurrent.thread { net.prototux.aare.ui.car.CardImages.prune(appContext, kept.imageIds()) }
         KnownHeadUnits(appContext).forgetCar(name)
     }
@@ -1004,7 +1004,7 @@ class Settings(context: Context) {
         set(v) = prefs.edit { putStringSet("hidden_apps", v) }
 
     /**
-     * Keys AARE has seen from a car, code to a readable name (`KeyEvent.keyCodeToString`), for
+     * Keys OpenAndroidAuto has seen from a car, code to a readable name (`KeyEvent.keyCodeToString`), for
      * the "Car buttons" chooser. Recorded as they arrive (`rememberCarKey`); never removed, so a
      * button pressed once on an earlier car still has a row (harmless if that car is gone).
      */
