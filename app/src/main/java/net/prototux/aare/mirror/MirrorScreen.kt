@@ -12,6 +12,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.material3.Button
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lock
@@ -49,6 +54,34 @@ import net.prototux.aare.service.ProjectionService
  */
 @Composable
 internal fun MirrorScreen(runtime: CarRuntime, driving: Boolean, modifier: Modifier) {
+    var picking by remember { mutableStateOf(runtime.phoneAppLaunchAllowed && !driving) }
+    var selected by remember { mutableStateOf<PhoneAppItem?>(null) }
+    val canPick = runtime.phoneAppLaunchAllowed && !driving
+    val locked = rememberKeyguardLocked()
+
+    Box(modifier) {
+        if (picking) {
+            if (!canPick || locked) {
+                Placeholder(stringResource(R.string.phone_apps_paused), loading = false)
+            } else {
+                PhoneAppPicker(
+                    runtime = runtime,
+                    onSelect = { app -> selected = app; picking = false },
+                    onMirror = { if (runtime.phoneAppLaunchAllowed) { selected = null; picking = false } },
+                )
+            }
+        } else {
+            MirrorContent(runtime, driving, Modifier.fillMaxSize(), selected)
+            if (canPick && !locked) Button(
+                onClick = { picking = true },
+                modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
+            ) { Text(stringResource(R.string.phone_apps_title)) }
+        }
+    }
+}
+
+@Composable
+private fun MirrorContent(runtime: CarRuntime, driving: Boolean, modifier: Modifier, selected: PhoneAppItem?) {
     val context = LocalContext.current
     val guidance by CarNotificationListener.guidance.collectAsState()
     val foreground by MirrorTouchService.foregroundApp.collectAsState()
@@ -56,7 +89,8 @@ internal fun MirrorScreen(runtime: CarRuntime, driving: Boolean, modifier: Modif
     // Driving: only when the app in front is known to be a navigation app. An unknown one (no
     // accessibility service) could be anything, a video included, even while a route is guiding.
     val locked = rememberKeyguardLocked()
-    val allowed = !locked && (!driving || (foreground != null && foreground in navApps))
+    val appAllowed = selected == null || (runtime.phoneAppLaunchAllowed && !driving && foreground == selected.pkg)
+    val allowed = appAllowed && !locked && (!driving || (foreground != null && foreground in navApps))
     // Driving, with the phone's keyboard up (a passenger types a place): the map stays, but nothing
     // can be typed from the car.
     val keyboard by MirrorTouchService.keyboardShown.collectAsState()
@@ -66,8 +100,11 @@ internal fun MirrorScreen(runtime: CarRuntime, driving: Boolean, modifier: Modif
     // for it, so the phone screen can be the only thing that needs it (#159).
     val consent = ProjectionService.state.collectAsState().value.audioCapture
 
-    DisposableEffect(Unit) {
-        val back: () -> Boolean = { MirrorTouchService.instance?.back() == true }
+    DisposableEffect(selected) {
+        val back: () -> Boolean = {
+            if (selected != null && (!runtime.phoneAppLaunchAllowed || MirrorTouchService.foregroundApp.value != selected.pkg)) false
+            else MirrorTouchService.instance?.back() == true
+        }
         runtime.registerScreenBack(CarRuntime.PHONE_SCREEN_ID, back)
         onDispose {
             runtime.unregisterScreenBack(CarRuntime.PHONE_SCREEN_ID, back)
@@ -114,7 +151,9 @@ internal fun MirrorScreen(runtime: CarRuntime, driving: Boolean, modifier: Modif
                             points += c.position
                             c.consume()
                             if (!c.pressed) {
-                                if (touches) replay(context, size.width, size.height, points.map { it.x to it.y }, c.uptimeMillis - start, viewConfiguration.touchSlop)
+                                if (touches && (selected == null || (runtime.phoneAppLaunchAllowed && MirrorTouchService.foregroundApp.value == selected.pkg))) {
+                                    replay(context, size.width, size.height, points.map { it.x to it.y }, c.uptimeMillis - start, viewConfiguration.touchSlop)
+                                }
                                 break
                             }
                         }
@@ -127,6 +166,10 @@ internal fun MirrorScreen(runtime: CarRuntime, driving: Boolean, modifier: Modif
         when {
             locked -> Placeholder(stringResource(R.string.mirror_locked_placeholder),
                 loading = false, icon = Icons.Rounded.Lock)
+            selected != null && (!runtime.phoneAppLaunchAllowed || driving) ->
+                Placeholder(stringResource(R.string.phone_apps_paused), loading = false, icon = Icons.Rounded.PauseCircle)
+            selected != null && foreground != selected.pkg ->
+                Placeholder(stringResource(R.string.phone_apps_waiting, selected.label), loading = false, icon = Icons.Rounded.PhoneAndroid)
             !allowed -> Placeholder(
                 if (MirrorTouchService.instance == null) stringResource(R.string.mirror_driving_no_accessibility)
                 else stringResource(R.string.mirror_driving_nav_only),
